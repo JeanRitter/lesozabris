@@ -1517,7 +1517,7 @@
             }
         }
 
-        async function loadAdminSchedule() {
+                async function loadAdminSchedule() {
             const container = document.getElementById("admin-schedule-cards");
             container.innerHTML = `<p style="text-align: center; color: #777; padding: 15px;">Chargement des données en cours...</p>`;
 
@@ -1577,13 +1577,35 @@
                         else if (guestLang.startsWith('de')) guestLang = 'de';
                         else guestLang = 'fr';
 
+                        // Consigne adaptée du code de porte selon le cottage
+                        let doorCodeInstruction = "";
+                        const cottageLower = cottage.toLowerCase();
+                        if (cottageLower.includes("ptit")) {
+                            let doorPin = pin + "1";
+                            if (guestLang === 'en') {
+                                doorCodeInstruction = `Your door access code is ${doorPin} (the same code as your guest space with an extra '1' to make 7 digits).`;
+                            } else if (guestLang === 'de') {
+                                doorCodeInstruction = `Ihr Zugangscode für die Tür lautet ${doorPin} (derselbe Code wie für Ihren Gäste-Bereich, ergänzt um eine '1' für 7 Ziffern).`;
+                            } else {
+                                doorCodeInstruction = `Le code pour accéder à votre porte est le ${doorPin} (correspondant au code de votre espace voyageur en y ajoutant un 1 pour faire 7 chiffres).`;
+                            }
+                        } else {
+                            if (guestLang === 'en') {
+                                doorCodeInstruction = `Your personal PIN code for the guest space is: ${pin}`;
+                            } else if (guestLang === 'de') {
+                                doorCodeInstruction = `Ihr persönlicher PIN-Code für den Gäste-Bereich lautet: ${pin}`;
+                            } else {
+                                doorCodeInstruction = `Votre code PIN personnel pour l'espace voyageur est : ${pin}`;
+                            }
+                        }
+
                         let msgText = "";
                         if (guestLang === 'en') {
-                            msgText = `Hello ${prenom},\n\nYour stay at Les Ozabris approaches! Here is your personal PIN code: ${pin}\n\nYou can access your personalized space and all information regarding your stay here: ${siteUrl}\n\nIf you are traveling with companions and haven't shared their names yet, please let me know so I can personalize your welcome.\n\nAlso, as soon as your ${cottage} is ready, if it's ready before our standard arrival time (15:00), I will send you a message to let you know.\n\nLooking forward to welcoming you,\nJean`;
+                            msgText = `Hello ${prenom},\n\nYour stay at Les Ozabris approaches! ${doorCodeInstruction}\n\nYou can access your personalized space and all information regarding your stay here: ${siteUrl}\n\nIf you are traveling with companions and haven't shared their names yet, please let me know so I can personalize your welcome.\n\nAlso, as soon as your ${cottage} is ready, if it's ready before our standard arrival time (15:00), I will send you a message to let you know.\n\nLooking forward to welcoming you,\nJean`;
                         } else if (guestLang === 'de') {
-                            msgText = `Hallo ${prenom},\n\nIhr Aufenthalt im Les Ozabris rückt näher! Hier ist Ihr persönlicher PIN-Code: ${pin}\n\nSie können auf Ihren persönlichen Bereich und alle Informationen zu Ihrem Aufenthalt hier zugreifen: ${siteUrl}\n\nFalls Sie in Begleitung reisen und mir die Namen Ihrer Begleitpersonen noch nicht mitgeteilt haben, lassen Sie es mich bitte wissen, damit ich Ihren Empfang persönlich gestalten kann.\n\nIch werde Ihnen außerdem Bescheid geben, sobald Ihr ${cottage} bezugsfertig ist, falls dies vor der regulären Ankunftszeit (15:00 Uhr) der Fall sein sollte.\n\nWir freuen uns darauf, Sie willkommen zu heißen,\nJean`;
+                            msgText = `Hallo ${prenom},\n\nIhr Aufenthalt im Les Ozabris rückt näher! ${doorCodeInstruction}\n\nSie können auf Ihren persönlichen Bereich und alle Informationen zu Ihrem Aufenthalt hier zugreifen: ${siteUrl}\n\nFalls Sie in Begleitung reisen und mir die Namen Ihrer Begleitpersonen noch nicht mitgeteilt haben, lassen Sie es mich bitte wissen, damit ich Ihren Empfang persönlich gestalten kann.\n\nIch werde Ihnen außerdem Bescheid geben, sobald Ihr ${cottage} bezugsfertig ist, falls dies vor der regulären Ankunftszeit (15:00 Uhr) der Fall sein sollte.\n\nWir freuen uns darauf, Sie willkommen zu heißen,\nJean`;
                         } else {
-                            msgText = `Bonjour ${prenom},\n\nVotre séjour aux Ozabris approche ! Voici votre code PIN personnel : ${pin}\n\nVous pouvez accéder à votre espace personnalisé et toutes les informations de votre séjour ici : ${siteUrl}\n\nSi vous êtes accompagné(e), merci de me communiquer tous les prénoms des accompagnants si ces derniers n'ont pas été communiqués lors de votre réservation, afin que je puisse personnaliser votre accueil.\n\nJe ne manquerai pas de vous envoyer un message pour vous prévenir dès que le ${cottage} sera prêt, au cas où il serait disponible avant l'heure officielle d'arrivée (15:00).\n\nAu plaisir de vous accueillir,\nJean`;
+                            msgText = `Bonjour ${prenom},\n\nVotre séjour aux Ozabris approche ! ${doorCodeInstruction}\n\nVous pouvez accéder à votre espace personnalisé et toutes les informations de votre séjour ici : ${siteUrl}\n\nSi vous êtes accompagné(e), merci de me communiquer tous les prénoms des accompagnants si ces derniers n'ont pas été communiqués lors de votre réservation, afin que je puisse personnaliser votre accueil.\n\nJe ne manquerai pas de vous envoyer un message pour vous prévenir dès que le ${cottage} sera prêt, au cas où il serait disponible avant l'heure officielle d'arrivée (15:00).\n\nAu plaisir de vous accueillir,\nJean`;
                         }
                         
                         const encodedMsg = encodeURIComponent(msgText);
