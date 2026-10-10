@@ -1517,7 +1517,7 @@
             }
         }
 
-                async function loadAdminSchedule() {
+                        async function loadAdminSchedule() {
             const container = document.getElementById("admin-schedule-cards");
             container.innerHTML = `<p style="text-align: center; color: #777; padding: 15px;">Chargement des données en cours...</p>`;
 
@@ -1577,25 +1577,33 @@
                         else if (guestLang.startsWith('de')) guestLang = 'de';
                         else guestLang = 'fr';
 
-                        // Consigne adaptée du code de porte selon le cottage
+                        // Construction des consignes de code selon le cottage
                         let doorCodeInstruction = "";
                         const cottageLower = cottage.toLowerCase();
-                        if (cottageLower.includes("ptit")) {
-                            let doorPin = pin + "1";
-                            if (guestLang === 'en') {
-                                doorCodeInstruction = `Your door access code is ${doorPin} (the same code as your guest space with an extra '1' to make 7 digits).`;
-                            } else if (guestLang === 'de') {
-                                doorCodeInstruction = `Ihr Zugangscode für die Tür lautet ${doorPin} (derselbe Code wie für Ihren Gäste-Bereich, ergänzt um eine '1' für 7 Ziffern).`;
+                        
+                        if (guestLang === 'en') {
+                            let spaceCodeText = `Your personal PIN code for the guest space is: ${pin}`;
+                            if (cottageLower.includes("ptit")) {
+                                let doorPin = pin + "1";
+                                doorCodeInstruction = `${spaceCodeText}\n\nHere is your code to open the door of your Ptitzabris, which is especially useful in case you forget your keys inside! ${doorPin} (the same code as your guest space with an extra '1' to make 7 digits).`;
                             } else {
-                                doorCodeInstruction = `Le code pour accéder à votre porte est le ${doorPin} (correspondant au code de votre espace voyageur en y ajoutant un 1 pour faire 7 chiffres).`;
+                                doorCodeInstruction = spaceCodeText;
+                            }
+                        } else if (guestLang === 'de') {
+                            let spaceCodeText = `Ihr persönlicher PIN-Code für den Gäste-Bereich lautet: ${pin}`;
+                            if (cottageLower.includes("ptit")) {
+                                let doorPin = pin + "1";
+                                doorCodeInstruction = `${spaceCodeText}\n\nHier ist Ihr Code zum Öffnen der Tür Ihres Ptitzabris, besonders nützlich, falls Sie die Schlüssel drinnen vergessen! ${doorPin} (derselbe Code wie für Ihren Gäste-Bereich, ergänzt um eine '1' für 7 Ziffern).`;
+                            } else {
+                                doorCodeInstruction = spaceCodeText;
                             }
                         } else {
-                            if (guestLang === 'en') {
-                                doorCodeInstruction = `Your personal PIN code for the guest space is: ${pin}`;
-                            } else if (guestLang === 'de') {
-                                doorCodeInstruction = `Ihr persönlicher PIN-Code für den Gäste-Bereich lautet: ${pin}`;
+                            let spaceCodeText = `Votre code PIN personnel pour l'espace voyageur est : ${pin}`;
+                            if (cottageLower.includes("ptit")) {
+                                let doorPin = pin + "1";
+                                doorCodeInstruction = `${spaceCodeText}\n\nVoici votre code pour pouvoir ouvrir la porte de votre Ptitzabris surtout utile en cas d’oublie des clés à l’intérieur de ce dernier ! ${doorPin} (correspondant au code de votre espace voyageur en y ajoutant un 1 pour faire 7 chiffres).`;
                             } else {
-                                doorCodeInstruction = `Votre code PIN personnel pour l'espace voyageur est : ${pin}`;
+                                doorCodeInstruction = spaceCodeText;
                             }
                         }
 
@@ -1633,7 +1641,7 @@
                                 <span style="font-size: 0.75rem; color: #777;">${canSend ? 'Prêt à l\'envoi' : 'Envoi possible J-1'}</span>
                                 <a href="${canSend ? whatsappLink : '#'}" class="${btnClass}" ${canSend ? 'target="_blank"' : ''}>${btnText}</a>
                             </div>
-                        </div>`;
+                        `;
                     }
                 });
 
