@@ -251,9 +251,9 @@
         .wifi-img-box { text-align: center; background: #fff; padding: 15px; border-radius: 8px; border: 1px dashed var(--accent); margin-top: 10px; }
         .wifi-img-box img { max-width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px; }
 
-        #admin-dashboard, #gerard-portal { display: none; background: var(--white); border: 2px solid var(--accent); border-radius: 12px; padding: 25px; max-width: 1100px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+        #gerard-portal { display: none; background: var(--white); border: 2px solid var(--accent); border-radius: 12px; padding: 25px; max-width: 1100px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
         @media (min-width: 768px) { 
-            #admin-dashboard, #gerard-portal { padding: 30px 40px 40px 40px; } 
+            #gerard-portal { padding: 30px 40px 40px 40px; } 
         }
         
         .admin-title { color: var(--primary); font-size: 1.8rem; margin-bottom: 8px; font-weight: 400; font-family: 'Playfair Display', serif; text-align: center; }
@@ -812,89 +812,7 @@
             </div>
         </div>
 
-        <!-- TABLEAU DE BORD PROPRIÉTAIRE (Code 140769) -->
-        <div id="admin-dashboard" style="display: none;">
-            <div class="top-return-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <div>
-                    <button type="button" onclick="printCottage('ptitzabris')" class="admin-link-btn" style="background: var(--accent); color: var(--primary);">🖨️ Imprimer Le Ptitzabris</button>
-                    <button type="button" onclick="printCottage('grandzabris')" class="admin-link-btn" style="background: var(--accent); color: var(--primary); margin-left: 8px;">🖨️ Imprimer Le Grandzabris</button>
-                </div>
-                <button type="button" onclick="scrollToTop()" class="btn-return-top">⬅️ Retour à l'accueil</button>
-            </div>
 
-            <h2 class="admin-title">🛠️ Tableau de Bord Propriétaire</h2>
-            <p class="admin-subtitle">Espace d'administration exclusif - Domaine Les Ozabris</p>
-
-            <div class="admin-grid">
-                <div class="admin-box">
-                    <div>
-                        <h5>📝 Google Forms (Saisie Séjour)</h5>
-                        <p>Ajoutez ou mettez à jour en direct les fiches voyageurs de votre base de données.</p>
-                    </div>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfCO3OScdjsEhJ8Zihl8tNLlseeBPo9kpxibbU6_1Mm7ubOow/viewform?usp=header" target="_blank" class="admin-link-btn">Ouvrir le Formulaire ↗</a>
-                </div>
-
-                <div class="admin-box">
-                    <div>
-                        <h5>⭐ Google Forms (Avis Airbnb)</h5>
-                        <p>Ajoutez un nouveau commentaire de voyageur pour l'afficher sur votre site.</p>
-                    </div>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeMv83jgbM1M61OCESTcbUXRmM19Xgk_Jp0VbrxlJ2_OkL-5Q/viewform?usp=publish-editor" target="_blank" class="admin-link-btn">Saisir un Avis ↗</a>
-                </div>
-
-                <div class="admin-box">
-                    <div>
-                        <h5>📊 Fichier Google Sheets</h5>
-                        <p>Consultez la base de données brute et l'historique complet des réservations.</p>
-                    </div>
-                    <a href="https://docs.google.com/spreadsheets/d/1SFMb86xogujUdNoC5t8LuWORI0HAm0i8EMIy-RFIiUo/edit?usp=sharing" target="_blank" class="admin-link-btn">Ouvrir le Sheets ↗</a>
-                </div>
-
-                <div class="admin-box">
-                    <div>
-                        <h5>📈 Trafic & Visites</h5>
-                        <p>Nombre total de consultations enregistrées sur cet espace numérique :</p>
-                        <p style="font-size: 1.3rem; font-weight: bold; color: var(--primary);" id="admin-visit-count">-</p>
-                    </div>
-                    <span style="font-size: 0.75rem; color: #888; font-style: italic;">Suivi en temps réel</span>
-                </div>
-            </div>
-
-            <div class="admin-schedule-section">
-                <h3>📅 Prochaines Arrivées (7 Jours) & Envoi WhatsApp</h3>
-                <div class="admin-cards-container" id="admin-schedule-cards">
-                    <p style="text-align: center; color: #777; padding: 15px;">Chargement du planning...</p>
-                </div>
-            </div>
-
-            <div id="printable-ptitzabris" style="display:none;">
-                <div class="cottage-print-title">DOMAINE LES OZABRIS — PLANNING « LE PTITZABRIS »</div>
-                <div class="month-sub-box">
-                    <div class="month-sub-title" id="ptitzabris-m1-title">Mois en cours</div>
-                    <div id="ptitzabris-m1-grid"></div>
-                </div>
-                <div class="month-sub-box" style="margin-top: 8px;">
-                    <div class="month-sub-title" id="ptitzabris-m2-title">Mois suivant</div>
-                    <div id="ptitzabris-m2-grid"></div>
-                </div>
-            </div>
-
-            <div id="printable-grandzabris" style="display:none;">
-                <div class="cottage-print-title">DOMAINE LES OZABRIS — PLANNING « LE GRANDZABRIS »</div>
-                <div class="month-sub-box">
-                    <div class="month-sub-title" id="grandzabris-m1-title">Mois en cours</div>
-                    <div id="grandzabris-m1-grid"></div>
-                </div>
-                <div class="month-sub-box" style="margin-top: 8px;">
-                    <div class="month-sub-title" id="grandzabris-m2-title">Mois suivant</div>
-                    <div id="grandzabris-m2-grid"></div>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 25px;">
-                <button type="button" onclick="scrollToTop()" class="btn-return-top" style="background: var(--primary); color: white;">Fermer et retourner au site public</button>
-            </div>
-        </div>
     </div>
     
     <div id="main-content">
@@ -1111,6 +1029,7 @@
             👀 <span class="lang-fr">Visites de la page</span><span class="lang-en" style="display:none;">Page visits</span><span class="lang-de" style="display:none;">Seitenbesuche</span> : <span id="visit-count">Chargement...</span>
         </div>
 
+        <p style="margin-top: 15px;"><a href="https://script.google.com/macros/s/AKfycbxZuITGOgOt9KN5BLDCkfhaBGnbtrBAOV1x0rvvB_ofP1HlnLFKDi_aEulunE0D0SQdPQ/exec" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-size: 0.8rem;">🔐 <span class="lang-fr">Espace propriétaire</span><span class="lang-en" style="display:none;">Owner area</span><span class="lang-de" style="display:none;">Eigentümerbereich</span></a></p>
         <p style="margin-top: 15px; font-size: 0.75rem; opacity: 0.7;">© 2026 Les Ozabris - Tous droits réservés.</p>
     </footer>
 
@@ -1361,7 +1280,7 @@
             localStorage.removeItem("ozabris_voyageur_data");
             document.getElementById("login-modal").style.display = "none";
             document.getElementById("guest-portal").style.display = "none";
-            document.getElementById("admin-dashboard").style.display = "none";
+
             document.getElementById("gerard-portal").style.display = "none";
             document.getElementById("main-content").style.display = "block";
             document.getElementById("pinCode").value = "";
@@ -1371,25 +1290,10 @@
             const entered = document.getElementById("pinCode").value.trim();
             if (!entered) return;
 
-            if (entered === "140769") {
-                closeLoginModal();
-                document.getElementById("main-content").style.display = "none";
-                document.getElementById("guest-portal").style.display = "none";
-                document.getElementById("gerard-portal").style.display = "none";
-                document.getElementById("admin-dashboard").style.display = "block";
-                
-                let visits = localStorage.getItem("ozabris_visit_count") || 1240;
-                document.getElementById("admin-visit-count").innerText = visits.toLocaleString() + " vues";
-
-                loadAdminSchedule();
-                buildAllCottageCalendars();
-                return;
-            }
-
             if (entered === "240743") {
                 closeLoginModal();
                 document.getElementById("main-content").style.display = "none";
-                document.getElementById("admin-dashboard").style.display = "none";
+
                 document.getElementById("guest-portal").style.display = "none";
                 document.getElementById("gerard-portal").style.display = "block";
 
@@ -1422,7 +1326,7 @@
 
                     closeLoginModal();
                     document.getElementById("main-content").style.display = "none";
-                    document.getElementById("admin-dashboard").style.display = "none";
+
                     document.getElementById("gerard-portal").style.display = "none";
                     document.getElementById("guest-portal").style.display = "block";
 
@@ -1515,242 +1419,6 @@
                 wazeCardBox.style.display = 'block';
                 farewellBox.style.display = 'none';
             }
-        }
-
-                        async function loadAdminSchedule() {
-            const container = document.getElementById("admin-schedule-cards");
-            container.innerHTML = `<p style="text-align: center; color: #777; padding: 15px;">Chargement des données en cours...</p>`;
-
-            try {
-                const response = await fetch(sheetApiUrl);
-                cachedVoyageurs = await response.json();
-
-                if (!cachedVoyageurs || cachedVoyageurs.length === 0) {
-                    container.innerHTML = `<p style="text-align: center; color: #777; padding: 15px;">Aucun voyageur enregistré dans la base pour le moment.</p>`;
-                    return;
-                }
-
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-
-                const limitDate = new Date(today);
-                limitDate.setDate(today.getDate() + 7);
-
-                let html = "";
-                let displayedCount = 0;
-
-                cachedVoyageurs.forEach(v => {
-                    const arriveeStr = v.dateArrivee || v.arrivee;
-                    const departStr = v.dateDepart || v.depart;
-
-                    if (!arriveeStr || !departStr) return;
-
-                    const arrDate = new Date(arriveeStr);
-                    const depDate = new Date(departStr);
-                    arrDate.setHours(0, 0, 0, 0);
-                    depDate.setHours(0, 0, 0, 0);
-
-                    const lendemainDepart = new Date(depDate);
-                    lendemainDepart.setDate(depDate.getDate() + 1);
-
-                    const isPassed = today > lendemainDepart;
-                    const isUpcomingSoon = arrDate <= limitDate;
-
-                    if (!isPassed && isUpcomingSoon) {
-                        displayedCount++;
-                        const prenom = v.prenom || "N/A";
-                        const cottage = v.cottage || "Cottage";
-                        const pin = v.pin || "N/A";
-                        
-                        let tel = v.telephone || v.tel || "";
-                        tel = tel.toString().replace(/\D/g, ''); 
-
-                        const veilleArrivee = new Date(arrDate);
-                        veilleArrivee.setDate(arrDate.getDate() - 1);
-
-                        const canSend = today >= veilleArrivee && today <= depDate;
-
-                        const siteUrl = window.location.href.split('?')[0];
-                        
-                        let guestLang = (v.langue || v.lang || 'fr').toString().trim().toLowerCase();
-                        if (guestLang.startsWith('en')) guestLang = 'en';
-                        else if (guestLang.startsWith('de')) guestLang = 'de';
-                        else guestLang = 'fr';
-
-                        // Construction des consignes de code selon le cottage
-                        let doorCodeInstruction = "";
-                        const cottageLower = cottage.toLowerCase();
-                        
-                        if (guestLang === 'en') {
-                            let spaceCodeText = `Your personal PIN code for the guest space is: ${pin}`;
-                            if (cottageLower.includes("ptit")) {
-                                let doorPin = pin + "1";
-                                doorCodeInstruction = `${spaceCodeText}\n\nHere is your code to open the door of your Ptitzabris, which is especially useful in case you forget your keys inside! ${doorPin} `;
-                            } else {
-                                doorCodeInstruction = spaceCodeText;
-                            }
-                        } else if (guestLang === 'de') {
-                            let spaceCodeText = `Ihr persönlicher PIN-Code für den Gäste-Bereich lautet: ${pin}`;
-                            if (cottageLower.includes("ptit")) {
-                                let doorPin = pin + "1";
-                                doorCodeInstruction = `${spaceCodeText}\n\nHier ist Ihr Code zum Öffnen der Tür Ihres Ptitzabris, besonders nützlich, falls Sie die Schlüssel drinnen vergessen! ${doorPin} `;
-                            } else {
-                                doorCodeInstruction = spaceCodeText;
-                            }
-                        } else {
-                            let spaceCodeText = `Votre code PIN personnel pour l'espace voyageur est : ${pin}`;
-                            if (cottageLower.includes("ptit")) {
-                                let doorPin = pin + "1";
-                                doorCodeInstruction = `${spaceCodeText}\n\nVoici votre code pour pouvoir ouvrir la porte de votre Ptitzabris surtout utile en cas d’oublie des clés à l’intérieur de ce dernier ! ${doorPin} `;
-                            } else {
-                                doorCodeInstruction = spaceCodeText;
-                            }
-                        }
-
-                        let msgText = "";
-                        if (guestLang === 'en') {
-                            msgText = `Hello ${prenom},\n\nYour stay at Les Ozabris approaches! ${doorCodeInstruction}\n\nYou can access your personalized space and all information regarding your stay here: ${siteUrl}\n\nIf you are traveling with companions and haven't shared their names yet, please let me know so I can personalize your welcome.\n\nAlso, as soon as your ${cottage} is ready, if it's ready before our standard arrival time (15:00), I will send you a message to let you know.\n\nLooking forward to welcoming you,\nJean`;
-                        } else if (guestLang === 'de') {
-                            msgText = `Hallo ${prenom},\n\nIhr Aufenthalt im Les Ozabris rückt näher! ${doorCodeInstruction}\n\nSie können auf Ihren persönlichen Bereich und alle Informationen zu Ihrem Aufenthalt hier zugreifen: ${siteUrl}\n\nFalls Sie in Begleitung reisen und mir die Namen Ihrer Begleitpersonen noch nicht mitgeteilt haben, lassen Sie es mich bitte wissen, damit ich Ihren Empfang persönlich gestalten kann.\n\nIch werde Ihnen außerdem Bescheid geben, sobald Ihr ${cottage} bezugsfertig ist, falls dies vor der regulären Ankunftszeit (15:00 Uhr) der Fall sein sollte.\n\nWir freuen uns darauf, Sie willkommen zu heißen,\nJean`;
-                        } else {
-                            msgText = `Bonjour ${prenom},\n\nVotre séjour aux Ozabris approche ! ${doorCodeInstruction}\n\nVous pouvez accéder à votre espace personnalisé et toutes les informations de votre séjour ici : ${siteUrl}\n\nSi vous êtes accompagné(e), merci de me communiquer tous les prénoms des accompagnants si ces derniers n'ont pas été communiqués lors de votre réservation, afin que je puisse personnaliser votre accueil.\n\nJe ne manquerai pas de vous envoyer un message pour vous prévenir dès que le ${cottage} sera prêt, au cas où il serait disponible avant l'heure officielle d'arrivée (15:00).\n\nAu plaisir de vous accueillir,\nJean`;
-                        }
-                        
-                        const encodedMsg = encodeURIComponent(msgText);
-                        const whatsappLink = tel ? `https://wa.me/${tel}?text=${encodedMsg}` : `https://wa.me/?text=${encodedMsg}`;
-
-                        const btnClass = canSend ? "btn-whatsapp" : "btn-whatsapp disabled";
-                        const btnText = canSend ? "💬 WhatsApp" : "⏳ En attente";
-
-                        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                        const formattedArr = isNaN(arrDate) ? arriveeStr : arrDate.toLocaleDateString('fr-FR', options);
-                        const formattedDep = isNaN(depDate) ? departStr : depDate.toLocaleDateString('fr-FR', options);
-
-                        html += `<div class="admin-arrival-card">
-                            <div class="admin-arrival-card-header">
-                                <strong>${prenom}</strong>
-                                <span style="font-size: 0.82rem; background: #f4eee3; padding: 3px 8px; border-radius: 4px; color: var(--primary); font-weight: 600;">${cottage}</span>
-                            </div>
-                            <div class="admin-arrival-card-body">
-                                <p>📥 <strong>Arrivée :</strong> ${formattedArr}</p>
-                                <p>📤 <strong>Départ :</strong> ${formattedDep}</p>
-                                <p>🔑 <strong>Code PIN :</strong> <code>${pin}</code></p>
-                                <p>🌐 <strong>Langue :</strong> ${guestLang.toUpperCase()}</p>
-                            </div>
-                            <div class="admin-card-actions">
-                                <span style="font-size: 0.75rem; color: #777;">${canSend ? 'Prêt à l\'envoi' : 'Envoi possible J-1'}</span>
-                                <a href="${canSend ? whatsappLink : '#'}" class="${btnClass}" ${canSend ? 'target="_blank"' : ''}>${btnText}</a>
-                            </div>
-                        `;
-                    }
-                });
-
-                if (displayedCount === 0) {
-                    container.innerHTML = `<p style="text-align: center; color: #777; padding: 15px;">Aucune arrivée prévue dans les 7 prochains jours.</p>`;
-                } else {
-                    container.innerHTML = html;
-                }
-            } catch (err) {
-                console.error("Erreur de chargement du planning", err);
-                container.innerHTML = `<p style="text-align: center; color: #b94a48; padding: 15px;">Impossible de charger les arrivées depuis Google Sheets. Vérifiez l'API.</p>`;
-            }
-        }
-
-        function buildCalendarGrid(year, month, cottageKeyword, titleElementId, gridElementId) {
-            const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
-            document.getElementById(titleElementId).innerText = `${monthNames[month]} ${year}`;
-
-            const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7;
-            const totalDays = new Date(year, month + 1, 0).getDate();
-
-            let tableHtml = `<table class="calendar-table">
-                <thead>
-                    <tr>
-                        <th>Lun</th><th>Mar</th><th>Mer</th><th>Jeu</th><th>Ven</th><th>Sam</th><th>Dim</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>`;
-
-            let dayCounter = 1;
-            let currentCell = 0;
-
-            for (let i = 0; i < firstDayIndex; i++) {
-                tableHtml += `<td class="empty"></td>`;
-                currentCell++;
-            }
-
-            while (dayCounter <= totalDays) {
-                if (currentCell > 0 && currentCell % 7 === 0) {
-                    tableHtml += `</tr><tr>`;
-                }
-
-                let bookingsHtml = "";
-                if (cachedVoyageurs && cachedVoyageurs.length > 0) {
-                    const currentDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayCounter).padStart(2, '0')}`;
-                    const currentDateTime = new Date(currentDateStr).setHours(0,0,0,0);
-
-                    cachedVoyageurs.forEach(v => {
-                        const cottageName = String(v.cottage || "").toLowerCase();
-                        if (cottageName.includes(cottageKeyword)) {
-                            const arrStr = v.dateArrivee || v.arrivee;
-                            const depStr = v.dateDepart || v.depart;
-                            if (arrStr && depStr) {
-                                const arrTime = new Date(arrStr).setHours(0,0,0,0);
-                                const depTime = new Date(depStr).setHours(0,0,0,0);
-
-                                if (currentDateTime >= arrTime && currentDateTime <= depTime) {
-                                    const prenom = v.prenom || "Résa";
-                                    bookingsHtml += `<div class="booking-badge" title="${prenom}">${prenom}</div>`;
-                                }
-                            }
-                        }
-                    });
-                }
-
-                tableHtml += `<td>
-                    <span class="day-num">${dayCounter}</span>
-                    <div class="day-notes">${bookingsHtml}</div>
-                </td>`;
-                dayCounter++;
-                currentCell++;
-            }
-
-            while (currentCell % 7 !== 0) {
-                tableHtml += `<td class="empty"></td>`;
-                currentCell++;
-            }
-
-            tableHtml += `</tr></tbody></table>`;
-            document.getElementById(gridElementId).innerHTML = tableHtml;
-        }
-
-        async function buildAllCottageCalendars() {
-            if (!cachedVoyageurs || cachedVoyageurs.length === 0) {
-                try {
-                    const response = await fetch(sheetApiUrl);
-                    cachedVoyageurs = await response.json();
-                } catch(e) {
-                    console.error("Impossible de charger les réservations pour les plannings", e);
-                }
-            }
-
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth();
-
-            let nextMonth = currentMonth + 1;
-            let nextYear = currentYear;
-            if (nextMonth > 11) {
-                nextMonth = 0;
-                nextYear++;
-            }
-
-            buildCalendarGrid(currentYear, currentMonth, 'ptit', 'ptitzabris-m1-title', 'ptitzabris-m1-grid');
-            buildCalendarGrid(nextYear, nextMonth, 'ptit', 'ptitzabris-m2-title', 'ptitzabris-m2-grid');
-
-            buildCalendarGrid(currentYear, currentMonth, 'grand', 'grandzabris-m1-title', 'grandzabris-m1-grid');
-            buildCalendarGrid(nextYear, nextMonth, 'grand', 'grandzabris-m2-title', 'grandzabris-m2-grid');
         }
 
         async function loadGerardPortalData() {
@@ -2003,44 +1671,6 @@
                 });
         }
 
-        function printCottage(cottageType) {
-            const contentId = cottageType === 'ptitzabris' ? 'printable-ptitzabris' : 'printable-grandzabris';
-            const sourceHtml = document.getElementById(contentId).innerHTML;
-
-            const printWindow = window.open('', '_blank', 'width=900,height=700');
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <meta charset="UTF-8">
-                    <title>Impression Planning</title>
-                    <style>
-                        @page { size: A4 landscape; margin: 8mm; }
-                        body { font-family: 'Playfair Display', serif; background: #fff; padding: 10px; }
-                        .cottage-print-title { text-align: center; font-size: 1.3rem; color: #12263a; margin-bottom: 12px; text-transform: uppercase; font-weight: bold; border-bottom: 2px solid #c5a880; padding-bottom: 6px; }
-                        .month-sub-box { margin-bottom: 15px; }
-                        .month-sub-title { text-align: left; font-size: 1rem; color: #12263a; margin-bottom: 5px; font-weight: bold; }
-                        .calendar-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.75rem; }
-                        .calendar-table th { background-color: #12263a !important; -webkit-print-color-adjust: exact; color: white !important; padding: 5px; font-size: 0.7rem; border: 1px solid #12263a; }
-                        .calendar-table td { border: 1px solid #999; height: 68px; vertical-align: top; padding: 3px; width: 14.28%; background: #fff; }
-                        .calendar-table td.empty { background: #f4f4f4 !important; -webkit-print-color-adjust: exact; }
-                        .day-num { font-weight: bold; font-size: 0.8rem; color: #12263a; text-align: right; display: block; margin-bottom: 2px; font-family: sans-serif; }
-                        .day-notes { font-size: 0.68rem; text-align: left; color: #333; line-height: 1.1; }
-                        .booking-badge { background-color: #fdf2e9; border-left: 2px solid #c5a880; padding: 2px 4px; margin-top: 2px; font-size: 0.62rem; font-family: 'Segoe UI', sans-serif; color: #12263a; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 2px; }
-                    </style>
-                </head>
-                <body>
-                    ${sourceHtml}
-                </body>
-                </html>
-            `);
-            printWindow.document.close();
-            printWindow.focus();
-            setTimeout(() => {
-                printWindow.print();
-                printWindow.close();
-            }, 300);
-        }
     </script>
 </body>
 </html>
