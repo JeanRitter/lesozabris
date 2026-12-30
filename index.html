@@ -5,9 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Découvrez Les Ozabris, cottages de prestige avec espace bien-être et spa dans les Hauts de La Réunion (La Saline). Réservez votre séjour d'exception en ligne.">
-    <title class="lang-fr">Les Ozabris | Location de Cottages d'Exception</title>
-    <title class="lang-en" style="display:none;">Les Ozabris | Exceptional Cottages Rental</title>
-    <title class="lang-de" style="display:none;">Les Ozabris | Außergewöhnliche Cottages Vermietung</title>
+    <title>Les Ozabris – Gîtes de charme à La Saline, La Réunion</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Les Ozabris">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://lesozabris.fr/">
+    <meta property="og:title" content="Les Ozabris – Gîtes de charme à La Saline, La Réunion">
+    <meta property="og:description" content="Découvrez le Ptitzabris, le Grandzabris et l’espace bien-être ZenAbris dans les Hauts de La Saline. Consultez les disponibilités de chaque gîte.">
+    <meta property="og:image" content="https://i.postimg.cc/2jTZq8yF/IMG-4380.jpg">
+    <meta property="og:image:width" content="1206">
+    <meta property="og:image:height" content="750">
+    <meta property="og:image:alt" content="Le Ptitzabris à La Saline, île de La Réunion">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "Les Ozabris",
+        "url": "https://lesozabris.fr/",
+        "image": ["https://i.postimg.cc/2jTZq8yF/IMG-4380.jpg", "https://i.postimg.cc/m227V1Jq/IMG-4249.jpg"],
+        "address": {"@type": "PostalAddress", "addressLocality": "La Saline", "addressCountry": "RE"}
+    }
+    </script>
     <style>
         :root {
             --primary: #12263a;
@@ -847,7 +869,7 @@
                             <p class="lang-de" style="display:none;">📅 Echtzeit-Verfügbarkeit</p>
                             
                             <div class="calendar-container">
-                                <iframe id="calendar-ptitzabris" src="" style="border: 0" width="100%" height="280" frameborder="0" scrolling="no"></iframe>
+                                <iframe title="Disponibilités – Ptitzabris" id="calendar-ptitzabris" src="" style="border: 0" width="100%" height="280" frameborder="0" scrolling="no"></iframe>
                             </div>
                         </div>
 
@@ -882,7 +904,7 @@
                             <p class="lang-de" style="display:none;">📅 Echtzeit-Verfügbarkeit</p>
                             
                             <div class="calendar-container">
-                                <iframe id="calendar-grandzabris" src="" style="border: 0" width="100%" height="280" frameborder="0" scrolling="no"></iframe>
+                                <iframe title="Disponibilités – Grandzabris" id="calendar-grandzabris" src="" style="border: 0" width="100%" height="280" frameborder="0" scrolling="no"></iframe>
                             </div>
                         </div>
 
@@ -1057,9 +1079,19 @@
 
         function setLanguage(lang) {
             currentLang = lang;
+            document.documentElement.lang = lang;
+            document.title = {
+                fr: 'Les Ozabris – Gîtes de charme à La Saline, La Réunion',
+                en: 'Les Ozabris – Holiday cottages in La Saline, Réunion Island',
+                de: 'Les Ozabris – Ferienhäuser in La Saline auf La Réunion'
+            }[lang];
+            const calendarLabel = {fr: 'Disponibilités', en: 'Availability', de: 'Verfügbarkeit'}[lang];
+            for (const cottage of ['Ptitzabris', 'Grandzabris']) {
+                document.getElementById('calendar-' + cottage.toLowerCase()).title = calendarLabel + ' – ' + cottage;
+            }
             document.querySelectorAll('.lang-fr, .lang-en, .lang-de').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.lang-' + lang).forEach(el => {
-                if (el.tagName === 'TITLE' || el.tagName === 'SPAN') {
+                if (el.tagName === 'SPAN') {
                     el.style.display = 'block';
                 } else if (el.classList.contains('badge') || el.classList.contains('amenity-item') || el.classList.contains('btn-header-login')) {
                     el.style.display = 'inline-flex';
